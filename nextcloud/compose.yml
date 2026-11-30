@@ -1,5 +1,5 @@
 # Nextcloud + MariaDB + Redis — voir docs/TP04-nextcloud-docker-compose.md
-# Les mots de passe sont lus dans le fichier .env (non publié, voir .env.example)
+# Les mots de passe sont lus dans le fichier .env 
 
 services:
   db:
