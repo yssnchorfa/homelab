@@ -1,6 +1,6 @@
 # 🧪 Homelab — Yassine Chorfa
 
-Mon laboratoire à la maison, monté en parallèle de ma formation **TSSR** (Technicien supérieur systèmes et réseaux) à l'AFIP Villeurbanne.
+Mon laboratoire à la maison, monté en parallèle de ma formation **TSSR** (Technicien supérieur systèmes et réseaux).
 Objectif : pratiquer sur de vraies machines ce que j'apprends en cours (virtualisation, Linux, Docker, réseau, sécurité) et documenter chaque étape comme en entreprise.
 
 > Projet démarré en novembre 2026 · toujours en cours
