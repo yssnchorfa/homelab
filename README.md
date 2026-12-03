@@ -41,7 +41,7 @@ flowchart LR
 | [TP 05](docs/TP05-vpn-wireguard.md) | Accès à distance par VPN WireGuard (wg-easy) | 🔄 en cours |
 
 Fichiers de déploiement :
-- [`nextcloud/compose.yml`](nextcloud/compose.yml) + [`nextcloud/.env.example`](nextcloud/.env.example)
+- [`nextcloud/compose.yml`](nextcloud/compose.yml)
 - [`wg-easy/compose.yml`](wg-easy/compose.yml)
 
 ## 🛡️ Choix de sécurité
