@@ -11,7 +11,7 @@ Objectif : pratiquer sur de vraies machines ce que j'apprends en cours (virtuali
 
 | Élément | Détail |
 |---|---|
-| Serveurs | 5 PC HP Elite 8200 SFF recyclés (Intel Core i5-2500, 8 Go DDR3, HDD 500 Go) |
+| Serveurs | 3 PC HP Elite 8200 SFF (i5-2500) : PC1 16 Go (services), PC2 8 Go (secours), PC3 4 Go (sauvegardes) |
 | Switch | HP V1910-24G manageable (configuration par câble console) |
 | Poste d'administration | Laptop Windows + OS portable Ubuntu sur SSD externe |
 | Accès Internet | Box FAI (routeur, DHCP) |
@@ -38,8 +38,8 @@ flowchart LR
 | [TP 02](docs/TP02-installer-proxmox-ve.md) | Installer Proxmox VE, IP fixe, dépôts de mise à jour | ✅ |
 | [TP 03](docs/TP03-vm-ubuntu-ssh-docker.md) | VM Ubuntu Server, SSH par clé, mots de passe interdits, Docker | ✅ |
 | [TP 04](docs/TP04-nextcloud-docker-compose.md) | Cloud perso Nextcloud + MariaDB + Redis en Docker Compose | ✅ |
-| [TP 05](docs/TP05-vpn-wireguard.md) | Accès à distance par VPN WireGuard (wg-easy) | 🔄 en cours |
-
+| [TP 05](docs/TP05-vpn-wireguard.md) | Accès à distance par VPN WireGuard (wg-easy), nom de domaine, clients Linux et Windows | ✅ |
+| [TP 06](docs/TP06-os-portable-nextcloud-obsidian.md) | OS portable : VPN, synchro Nextcloud et coffre Obsidian partout | ✅ |
 Fichiers de déploiement :
 - [`nextcloud/compose.yml`](nextcloud/compose.yml)
 - [`wg-easy/compose.yml`](wg-easy/compose.yml)
@@ -52,15 +52,28 @@ Fichiers de déploiement :
 - **Comptes séparés** : compte admin réservé à l'administration, compte personnel au quotidien.
 - **Instantanés Proxmox** avant chaque gros changement pour pouvoir revenir en arrière.
 - **Mises à jour** : dépôt Proxmox No-Subscription, `apt upgrade`, `docker compose pull`.
+-  **VPN par nom de domaine** (DNS Cloudflare, sans proxy car WireGuard utilise l'UDP) : aucun appareil à reconfigurer si l'IP change.
+- **Split tunnel** sur les clients : seul le trafic vers le homelab passe par le VPN.
+- **Fichiers de configuration VPN supprimés** après import (ils contiennent la clé privée).
 
 ## 🔜 Prochaines étapes
 
-- [ ] Finaliser le VPN (contournement du CGNAT de la box)
-- [ ] Sauvegardes automatiques du cloud vers un 2ᵉ serveur (règle 3-2-1)
+- [x] Finaliser le VPN (sortie du CGNAT, accès par nom de domaine)
+- [x] RAM : PC1 passé à 16 Go
+- [ ] Disque de 1 To pour les médias
+- [ ] Sauvegardes automatiques la nuit vers un 2e serveur (Proxmox Backup Server, règle 3-2-1)
+- [ ] Serveur de secours (PC2) prêt à reprendre les VM
+- [ ] Surveillance externe (Healthchecks.io) + DDNS
+- [ ] Nouveaux services : AdGuard Home, Vaultwarden, Jellyfin, Immich
 - [ ] VLAN sur le switch HP pour séparer les réseaux
-- [ ] Cluster Proxmox avec un 2ᵉ PC
-- [ ] Nouveaux services : photos (Immich), films (Jellyfin), IA locale (Ollama)
-- [ ] Lab TSSR sur les PC restants
+
+## 🗺️ Feuille de route
+- [x] RAM : PC1 à 16 Go (récupération de barrettes)
+- [ ] Disque 1 To pour les médias
+- [ ] PC3 : Proxmox Backup Server (sauvegarde la nuit, Wake-on-LAN)
+- [ ] PC2 : serveur de secours
+- [ ] Healthchecks.io + DDNS
+- [ ] AdGuard Home, Vaultwarden, Jellyfin
 
 ## 📚 Compétences mises en œuvre
 
