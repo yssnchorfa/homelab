@@ -84,7 +84,7 @@ Fichiers de déploiement :
 | Jellyfin | 8096 | Serveur multimédia |
 | Seerr | 5055 | Liste de souhaits |
 | DDNS | - | Mise à jour IP Cloudflare |
-
+|IT-TOOLS| 8084 | Boîte à outils pour Admin |
 
 ## 📚 Compétences mises en œuvre
 
