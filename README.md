@@ -75,6 +75,17 @@ Fichiers de déploiement :
 - [ ] Healthchecks.io + DDNS
 - [ ] AdGuard Home, Vaultwarden, Jellyfin
 
+## Services
+| Service | Port | Rôle |
+|---|---|---|
+| AdGuard Home | 8081 | DNS local + blocage pubs |
+| Nginx Proxy Manager | 81 | Reverse proxy HTTPS |
+| Vaultwarden | 8082 | Gestionnaire de mots de passe |
+| Jellyfin | 8096 | Serveur multimédia |
+| Seerr | 5055 | Liste de souhaits |
+| DDNS | - | Mise à jour IP Cloudflare |
+
+
 ## 📚 Compétences mises en œuvre
 
 Proxmox VE · Ubuntu Server · Debian · SSH · Docker / Docker Compose · Nextcloud · MariaDB · Redis · WireGuard · NAT / redirection de port · adressage IPv4 · BIOS / UEFI · cron · sécurisation des accès
