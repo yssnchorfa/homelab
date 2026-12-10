@@ -4,6 +4,10 @@ Serveur personnel auto-hébergé, monté dans le cadre de ma formation
 TSSR (systèmes, réseaux, cybersécurité). Virtualisation Proxmox,
 services conteneurisés Docker, accès distant sécurisé par VPN.
 
+## Infrastructure 
+![Schéma de l'infrastructure](infrastructure.png)
+
+
 ## Services
 
 | Service | Rôle |
