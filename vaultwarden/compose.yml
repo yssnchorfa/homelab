@@ -6,7 +6,10 @@ services:
     env_file: .env
     environment:
       - SIGNUPS_ALLOWED=false
-    ports:
-      - "8082:80"
+    networks: [default, proxy]
     volumes:
       - ./data:/data
+
+networks:
+  proxy:
+    external: true

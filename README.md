@@ -17,15 +17,19 @@ services conteneurisés Docker, accès distant sécurisé par VPN.
 | AdGuard Home | DNS local + filtrage |
 | Vaultwarden | Gestionnaire de mots de passe |
 | Nextcloud | Cloud de fichiers |
+| Proxmox Backup Server | Sauvegardes des machines virtuelles |
 | DDNS Cloudflare | Mise à jour de l'IP publique |
 
-## Securite
+## Sécurité
 
-- Acces distant uniquement par VPN ; aucun service expose sur Internet
-- HTTPS via Nginx Proxy Manager et Let's Encrypt (defi DNS Cloudflare)
+- Accès distant uniquement par VPN ; seul le VPN est exposé sur Internet
+- HTTPS via Nginx Proxy Manager et Let's Encrypt (défi DNS Cloudflare)
 - DNS local filtrant (AdGuard Home)
-- Connexion SSH par cle uniquement
-- Secrets exclus du depot (.gitignore)
+- Connexion SSH par clé uniquement, connexion root désactivée
+- Double authentification sur les comptes sensibles
+- Services placés sur un réseau Docker dédié derrière le reverse proxy
+- Sauvegarde nocturne avec Proxmox Backup Server, restauration testée
+- Secrets exclus du dépôt (.gitignore)
 
 ## Travaux pratiques
 
@@ -38,4 +42,9 @@ services conteneurisés Docker, accès distant sécurisé par VPN.
 - Supervision externe (Healthchecks + ntfy) et DDNS
 - Versionnement avec Git en ligne de commande
 
-Ce depot s'enrichit au fur et a mesure.
+- Sauvegarde et restauration avec Proxmox Backup Server
+- Réveil et extinction automatiques du serveur de sauvegarde
+- Durcissement SSH et double authentification
+- Isolation des services derrière le reverse proxy
+
+Ce dépôt s'enrichit au fur et à mesure.
