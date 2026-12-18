@@ -3,11 +3,13 @@ services:
     image: adguard/adguardhome:latest
     container_name: adguardhome
     restart: unless-stopped
+    networks: [default, proxy]
     ports:
       - "53:53/tcp"
       - "53:53/udp"
-      - "3000:3000/tcp"
-      - "8081:80/tcp"
     volumes:
       - ./work:/opt/adguardhome/work
       - ./conf:/opt/adguardhome/conf
+networks:
+  proxy:
+    external: true
