@@ -30,6 +30,7 @@ services conteneurisés Docker, accès distant sécurisé par VPN.
 - Services placés sur un réseau Docker dédié derrière le reverse proxy
 - Sauvegarde nocturne avec Proxmox Backup Server, restauration testée
 - Secrets exclus du dépôt (.gitignore)
+- Détection d'intrusion et blocage automatique (CrowdSec)
 
 ## Travaux pratiques
 
@@ -46,5 +47,8 @@ services conteneurisés Docker, accès distant sécurisé par VPN.
 - Réveil et extinction automatiques du serveur de sauvegarde
 - Durcissement SSH et double authentification
 - Isolation des services derrière le reverse proxy
+- Détection et blocage avec CrowdSec
+- Mises à jour automatiques et alertes Diun
+- Laboratoire de cybersécurité isolé (Proxmox, VLAN, OPNsense, Kali, DVWA)
 
 Ce dépôt s'enrichit au fur et à mesure.
